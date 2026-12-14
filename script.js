@@ -1,536 +1,354 @@
-const container = document.querySelector(".heart-container");
-
-const hearts = ["💗", "💖", "💕", "💘", "💝", "❤️", "💓", "💋"];
-
-function createHeart() {
-    const heart = document.createElement("span");
-
-    heart.classList.add("heart");
-    heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
-
-    heart.style.left = Math.random() * 100 + "vw";
-    heart.style.fontSize = Math.random() * 20 + 15 + "px";
-    heart.style.animationDuration = Math.random() * 4 + 4 + "s";
-
-    container.appendChild(heart);
-
-    setTimeout(() => {
-        heart.remove();
-    }, 8500);
-}
-
-// Initial burst of falling hearts
-for (let i = 0; i < 20; i++) {
-    setTimeout(createHeart, i * 100);
-}
-
-// Continuous heart rain
-setInterval(createHeart, 400);
-
-
-
-const correctPasscode = "2511";
-
-let enteredPin = "";
-
-const pinDots = document.querySelectorAll("#pinDots span");
-const pinMessage = document.getElementById("pinMessage");
-
-const keys = document.querySelectorAll("[data-number]");
-const deletePin = document.getElementById("deletePin");
-const submitPin = document.getElementById("submitPin");
-
-function updateDots() {
-    pinDots.forEach((dot, index) => {
-        dot.classList.toggle("filled", index < enteredPin.length);
-    });
-}
-
-keys.forEach(key => {
-    key.addEventListener("click", () => {
-
-        if (enteredPin.length < 4) {
-            enteredPin += key.dataset.number;
-            updateDots();
-        }
-
-    });
-});
-
-deletePin.addEventListener("click", () => {
-    enteredPin = enteredPin.slice(0, -1);
-    updateDots();
-});
-
-submitPin.addEventListener("click", () => {
-
-    if (enteredPin.length !== 4) {
-        pinMessage.textContent = "Enter all 4 digit💗";
-        return;
-    }
-
-    if (enteredPin === correctPasscode) {
-
-        pinMessage.textContent = "Correct, muuahh to my baby 💗";
-
-        document.getElementById("lockScreen").style.display = "none";
-
-        document.getElementById("birthdayContent")
-            .classList.remove("hidden");
-
-        heartBurst();
-
-    } else {
-
-        pinMessage.textContent = "ohhh 🥺, litttle wronggg.";
-
-        enteredPin = "";
-        updateDots();
-
-    }
-
-});
-const noBtn = document.querySelector(".no-btn");
-
-noBtn.addEventListener("mouseenter", moveButton);
-
-noBtn.addEventListener("click", moveButton);
-
-function moveButton() {
-
-    const maxX = window.innerWidth - noBtn.offsetWidth - 20;
-    const maxY = window.innerHeight - noBtn.offsetHeight - 20;
-
-    const randomX = Math.random() * maxX;
-    const randomY = Math.random() * maxY;
-
-    noBtn.style.position = "fixed";
-    noBtn.style.left = randomX + "px";
-    noBtn.style.top = randomY + "px";
-}
-// BALLOON INTERACTION
-
-const balloons = document.querySelectorAll(".balloon");
-
-const balloonMessage = document.getElementById("balloonMessage");
-
-const nextScreen = document.getElementById("nextScreen");
-
-let poppedCount = 0;
-
-balloons.forEach((balloon) => {
-
-    balloon.addEventListener("click", () => {
-
-        if (balloon.classList.contains("popped")) return;
-
-        balloon.classList.add("popped");
-
-        poppedCount++;
-
-        balloonMessage.textContent =
-            `${poppedCount} out of 4 balloons popped! 💗`;
-
-        if (poppedCount === 4) {
-
-            balloonMessage.textContent =
-                "Yayyy! You popped all 4 balloons 🎉";
-
-            nextScreen.classList.remove("hidden");
-
-        }
-
-    });
-
-});
-
-// BALLOON SURPRISE DATA
-
-const balloonData = [
-    {
-        color: "#ff8db3",
-        message: "happyyyy birthday darlinggg  . 💗"
-    },
-    {
-        color: "#82b9f5",
-        message: "you are sooo kinddd and sweetest. ✨"
-    },
-    {
-        color: "#8dd5ad",
-        message: "You deserve all the happiness, love and cuddles. 🌷"
-    },
-    {
-        color: "#b99be8",
-        message: "i wishh you get all hapiness , muaah ❤️"
-    }
-];
-
-let currentBalloon = 0;
-let isPopping = false;
-
-const balloonStage = document.getElementById("balloonStage");
-const activeBalloon = document.getElementById("activeBalloon");
-const balloonsMessage = document.getElementById("balloonMessage");
-const messageBox = document.getElementById("messageBox");
-const balloonProgress = document.getElementById("balloonProgress");
-
-const nextBalloonBtn = document.getElementById("nextBalloonBtn");
-
-
-// DISPLAY CURRENT BALLOON
-
-function showBalloon() {
-
-    const data = balloonData[currentBalloon];
-
-    activeBalloon.style.display = "block";
-    activeBalloon.classList.remove("popping");
-
-    activeBalloon.style.setProperty(
-        "--balloon-color",
-        data.color
-    );
-
-    messageBox.classList.remove("show");
-
-    balloonMessage.textContent = "";
-
-    balloonProgress.textContent =
-        `0${currentBalloon + 1} / 04`;
-
-    isPopping = false;
-}
-
-
-// CREATE CONFETTI
-
-function createConfetti() {
-
-    const colors = [
-        "#ff5c96",
-        "#ffc857",
-        "#55aaff",
-        "#65c98b",
-        "#b99be8",
-        "#ff8066"
-    ];
-
-    const balloonRect = activeBalloon.getBoundingClientRect();
-    const stageRect = balloonStage.getBoundingClientRect();
-
-    const centerX =
-        balloonRect.left + balloonRect.width / 2 - stageRect.left;
-
-    const centerY =
-        balloonRect.top + balloonRect.height / 2 - stageRect.top;
-
-    for (let i = 0; i < 45; i++) {
-
-        const particle = document.createElement("span");
-
-        particle.classList.add("confetti");
-
-        particle.style.left = centerX + "px";
-        particle.style.top = centerY + "px";
-
-        particle.style.backgroundColor =
-            colors[Math.floor(Math.random() * colors.length)];
-
-        particle.style.borderRadius =
-            Math.random() > 0.5 ? "50%" : "2px";
-
-        const angle = Math.random() * Math.PI * 2;
-        const distance = 70 + Math.random() * 120;
-
-        const x = Math.cos(angle) * distance;
-        const y = Math.sin(angle) * distance;
-
-        particle.style.setProperty("--x", `${x}px`);
-        particle.style.setProperty("--y", `${y}px`);
-
-        particle.style.setProperty(
-            "--rotation",
-            `${Math.random() * 720}deg`
-        );
-
-        balloonStage.appendChild(particle);
-
-        setTimeout(() => {
-            particle.remove();
-        }, 1100);
-    }
-}
-
-
-// POP BALLOON
-
-activeBalloon.addEventListener("click", () => {
-
-    if (isPopping) return;
-
-    isPopping = true;
-
-    createConfetti();
-
-    activeBalloon.classList.add("popping");
-
-    setTimeout(() => {
-
-        activeBalloon.style.display = "none";
-
-        // SHOW MESSAGE ONLY AFTER POPPING
-
-        balloonMessage.textContent =
-            balloonData[currentBalloon].message;
-
-        messageBox.classList.add("show");
-
-    }, 350);
-
-});
-
-
-// NEXT BALLOON
-
-nextBalloonBtn.addEventListener("click", () => {
-
-    currentBalloon++;
-
-    if (currentBalloon < balloonData.length) {
-
-        showBalloon();
-
-    } else {
-
-        messageBox.classList.remove("show");
-
-        balloonProgress.textContent = "04 / 04 COMPLETE";
-
-        nextScreen.classList.remove("hidden");
-
-    }
-
-});
-
-
-
 (() => {
-    const balloonScreen = document.getElementById("balloonScreen");
-    const nextScreen = document.getElementById("nextScreen");
+  "use strict";
 
-    const introScreen = document.getElementById("gameIntroScreen");
-    const gameScreen = document.getElementById("flowerGameScreen");
+  const GAME_DURATION = 60;
+  const BASKET_WIDTH = 82;
+  const BASKET_HEIGHT = 62;
+  const BASKET_BOTTOM = 13;
 
-    const playButton = document.getElementById("playGameBtn");
-    const gameArea = document.getElementById("flowerGameArea");
-    const basket = document.getElementById("flowerBasket");
+  // Score thresholds unlock five increasingly challenging stages and five bouquets.
+  const LEVELS = [
+    { name: "Seedling", threshold: 0, spawnEvery: 0.51, minSpeed: 105, maxSpeed: 140, bouquet: "assets/bouquet-blush.svg", bouquetName: "Gentle Blush" },
+    { name: "First Bloom", threshold: 25, spawnEvery: 0.41, minSpeed: 125, maxSpeed: 160, bouquet: "assets/bouquet-lavender.svg", bouquetName: "Lavender Wishes" },
+    { name: "Blossom", threshold: 39, spawnEvery: 0.31, minSpeed: 150, maxSpeed: 180, bouquet: "assets/bouquet-sunshine.svg", bouquetName: "Golden Sunshine" },
+    { name: "Wild Garden", threshold: 79, spawnEvery: 0.25, minSpeed: 178, maxSpeed: 200, bouquet: "assets/bouquet-wildflower.svg", bouquetName: "Wildflower Dream" },
+    { name: "Master Florist", threshold: 100, spawnEvery: 0.20, minSpeed: 205, maxSpeed: 2900, bouquet: "assets/bouquet-royal.svg", bouquetName: "Royal Garden" }
+  ];
 
-    const scoreDisplay = document.getElementById("flowerScore");
-    const timerDisplay = document.getElementById("flowerTimer");
+  const COMMON_FLOWERS = ["🌷", "🌸", "🌼", "🌻", "🌹", "💮"];
+  const BONUS_FLOWERS = ["🌺", "💐", "🌟"];
 
-    const result = document.getElementById("bouquetResult");
-    const resultScore = document.getElementById("bouquetScore");
+  const introScreen = document.getElementById("introScreen");
+  const gameScreen = document.getElementById("gameScreen");
+  const startButton = document.getElementById("startGameBtn");
+  const playAgainButton = document.getElementById("playAgainBtn");
+  const gameArea = document.getElementById("gameArea");
+  const basket = document.getElementById("basket");
+  const catchLayer = document.getElementById("catchLayer");
+  const scoreValue = document.getElementById("scoreValue");
+  const timeValue = document.getElementById("timeValue");
+  const timerBar = document.getElementById("timerBar");
+  const levelValue = document.getElementById("levelValue");
+  const levelName = document.getElementById("levelName");
+  const levelFill = document.getElementById("levelFill");
+  const resultOverlay = document.getElementById("resultOverlay");
+  const resultScore = document.getElementById("resultScore");
+  const resultMessage = document.getElementById("resultMessage");
+  const resultBouquet = document.getElementById("resultBouquet");
+  const resultBouquetName = document.getElementById("resultBouquetName");
+  const levelToast = document.getElementById("levelToast");
 
-    const retryButton = document.getElementById("retryFlowerGame");
-    const continueButton = document.getElementById("continueFlowerGame");
+  const requiredElements = [
+    introScreen, gameScreen, startButton, playAgainButton, gameArea, basket,
+    catchLayer, scoreValue, timeValue, timerBar, levelValue, levelName,
+    levelFill, resultOverlay, resultScore, resultMessage, resultBouquet,
+    resultBouquetName, levelToast
+  ];
 
-    // Check that the required HTML exists
-    if (
-        !nextScreen || !introScreen || !gameScreen ||
-        !playButton || !gameArea || !basket
-    ) {
-        console.error("Flower game: Missing HTML element. Check the game section IDs.");
-        return;
+  if (requiredElements.some(element => !element)) {
+    console.error("Flower Catcher could not start: one or more required HTML elements are missing.");
+    return;
+  }
+
+  let score = 0;
+  let elapsed = 0;
+  let spawnElapsed = 0;
+  let lastFrameTime = 0;
+  let running = false;
+  let animationFrameId = null;
+  let flowers = [];
+  let basketCenter = 0;
+  let areaWidth = 0;
+  let areaHeight = 0;
+  let keyboardDirection = 0;
+  let currentLevelIndex = 0;
+  let toastTimeoutId = null;
+
+  function clamp(value, min, max) {
+    return Math.max(min, Math.min(max, value));
+  }
+
+  function measureGameArea() {
+    areaWidth = gameArea.clientWidth;
+    areaHeight = gameArea.clientHeight;
+    basketCenter = clamp(basketCenter || areaWidth / 2, BASKET_WIDTH / 2, areaWidth - BASKET_WIDTH / 2);
+    positionBasket();
+  }
+
+  function positionBasket() {
+    basket.style.left = `${basketCenter}px`;
+  }
+
+  function setBasketFromPointer(event) {
+    if (!running) return;
+    const bounds = gameArea.getBoundingClientRect();
+    basketCenter = clamp(event.clientX - bounds.left, BASKET_WIDTH / 2, bounds.width - BASKET_WIDTH / 2);
+    positionBasket();
+  }
+
+  function getCurrentLevel() {
+    return LEVELS[currentLevelIndex];
+  }
+
+  function showLevelToast(level) {
+    levelToast.textContent = `LEVEL ${currentLevelIndex + 1} · ${level.name}`;
+    levelToast.classList.remove("is-hidden", "show-level-toast");
+    void levelToast.offsetWidth;
+    levelToast.classList.add("show-level-toast");
+    window.clearTimeout(toastTimeoutId);
+    toastTimeoutId = window.setTimeout(() => {
+      levelToast.classList.add("is-hidden");
+      levelToast.classList.remove("show-level-toast");
+    }, 1450);
+  }
+
+  function updateLevel() {
+    let nextIndex = currentLevelIndex;
+    for (let i = 0; i < LEVELS.length; i += 1) {
+      if (score >= LEVELS[i].threshold) nextIndex = i;
     }
 
-    let score = 0;
-    let timeLeft = 60;
-    let running = false;
-    let spawnInterval;
-    let timerInterval;
-    let animationFrame;
-    let flowers = [];
+    if (nextIndex !== currentLevelIndex) {
+      currentLevelIndex = nextIndex;
+      showLevelToast(getCurrentLevel());
+    }
 
-    const flowerTypes = ["🌷", "🌸", "🌼", "🌻", "🌹", "💮"];
+    const current = getCurrentLevel();
+    const next = LEVELS[currentLevelIndex + 1];
+    levelValue.textContent = String(currentLevelIndex + 1);
+    levelName.textContent = current.name;
 
-    // BALLOONS -> GAME INTRO
-    nextScreen.addEventListener("click", () => {
-        balloonScreen.classList.add("hidden");
-        introScreen.classList.remove("hidden");
+    if (next) {
+      const gainedInLevel = score - current.threshold;
+      const neededForNext = next.threshold - current.threshold;
+      levelFill.style.width = `${clamp((gainedInLevel / neededForNext) * 100, 0, 100)}%`;
+    } else {
+      levelFill.style.width = "100%";
+    }
+  }
+
+  function createFlower() {
+    const element = document.createElement("span");
+    element.className = "falling-flower";
+
+    const isGolden = Math.random() < 0.085;
+    const isRare = !isGolden && Math.random() < 0.08;
+    const emoji = isGolden
+      ? "🌟"
+      : isRare
+        ? BONUS_FLOWERS[Math.floor(Math.random() * BONUS_FLOWERS.length)]
+        : COMMON_FLOWERS[Math.floor(Math.random() * COMMON_FLOWERS.length)];
+    const points = isGolden ? 5 : isRare ? 3 : 1;
+    const size = isGolden ? 37 : 27 + Math.random() * 10;
+    const maxX = Math.max(8, areaWidth - size - 8);
+    const x = 8 + Math.random() * (maxX - 8);
+    const level = getCurrentLevel();
+
+    element.textContent = emoji;
+    element.classList.toggle("is-golden", isGolden);
+    element.classList.toggle("is-bonus", isRare);
+    element.style.width = `${size}px`;
+    element.style.height = `${size}px`;
+    element.style.fontSize = `${size}px`;
+    element.style.transform = `translate3d(${x}px, -${size + 8}px, 0)`;
+    gameArea.appendChild(element);
+
+    flowers.push({
+      element, x, y: -size - 8, size, points,
+      speed: level.minSpeed + Math.random() * (level.maxSpeed - level.minSpeed),
+      rotation: Math.random() * 40 - 20,
+      rotationSpeed: (Math.random() * 100) - 50
     });
+  }
 
-    // INTRO -> GAME
-    playButton.addEventListener("click", () => {
-        introScreen.classList.add("hidden");
-        gameScreen.classList.remove("hidden");
-        startGame();
-    });
+  function showCatchFeedback(x, y, points) {
+    const pop = document.createElement("span");
+    pop.className = points > 1 ? "catch-pop bonus-pop" : "catch-pop";
+    pop.textContent = points > 1 ? `+${points} ✨` : "+1 ✿";
+    pop.style.left = `${x}px`;
+    pop.style.top = `${y}px`;
+    catchLayer.appendChild(pop);
+    window.setTimeout(() => pop.remove(), 750);
+  }
 
-    function startGame() {
-        clearInterval(spawnInterval);
-        clearInterval(timerInterval);
-        cancelAnimationFrame(animationFrame);
+  function catchFlower(flower) {
+    score += flower.points;
+    scoreValue.textContent = String(score);
+    showCatchFeedback(flower.x, Math.max(35, flower.y), flower.points);
+    flower.element.remove();
 
-        flowers.forEach(flower => flower.element.remove());
-        flowers = [];
+    basket.classList.remove("is-catching");
+    void basket.offsetWidth;
+    basket.classList.add("is-catching");
+    updateLevel();
+  }
 
-        score = 0;
-        timeLeft = 60;
-        running = true;
+  function updateFlowers(deltaSeconds) {
+    const basketLeft = basketCenter - BASKET_WIDTH / 2;
+    const basketRight = basketCenter + BASKET_WIDTH / 2;
+    const basketTop = areaHeight - BASKET_HEIGHT - BASKET_BOTTOM;
 
-        scoreDisplay.textContent = "0";
-        timerDisplay.textContent = "60";
-        result.classList.add("hidden");
+    for (let index = flowers.length - 1; index >= 0; index -= 1) {
+      const flower = flowers[index];
+      flower.y += flower.speed * deltaSeconds;
+      flower.rotation += flower.rotationSpeed * deltaSeconds;
+      flower.element.style.transform =
+        `translate3d(${flower.x}px, ${flower.y}px, 0) rotate(${flower.rotation}deg)`;
 
-        basket.style.left = "50%";
+      const flowerLeft = flower.x + 4;
+      const flowerRight = flower.x + flower.size - 4;
+      const flowerBottom = flower.y + flower.size - 4;
+      const flowerTop = flower.y + 4;
+      const overlapsBasketHorizontally = flowerRight > basketLeft + 5 && flowerLeft < basketRight - 5;
+      const overlapsBasketVertically = flowerBottom >= basketTop + 7 && flowerTop <= basketTop + BASKET_HEIGHT;
 
-        spawnInterval = setInterval(createFlower, 550);
+      if (overlapsBasketHorizontally && overlapsBasketVertically) {
+        catchFlower(flower);
+        flowers.splice(index, 1);
+      } else if (flower.y > areaHeight + flower.size) {
+        flower.element.remove();
+        flowers.splice(index, 1);
+      }
+    }
+  }
 
-        timerInterval = setInterval(() => {
-            timeLeft--;
-            timerDisplay.textContent = timeLeft;
+  function updateHud() {
+    const remaining = Math.max(0, GAME_DURATION - elapsed);
+    timeValue.textContent = String(Math.ceil(remaining));
+    timerBar.style.width = `${(remaining / GAME_DURATION) * 100}%`;
+    timerBar.classList.toggle("is-low", remaining <= 15);
+  }
 
-            if (timeLeft <= 0) {
-                finishGame();
-            }
-        }, 1000);
+  function finishGame() {
+    if (!running) return;
+    running = false;
 
-        animationFrame = requestAnimationFrame(updateFlowers);
+    if (animationFrameId !== null) {
+      cancelAnimationFrame(animationFrameId);
+      animationFrameId = null;
     }
 
-    // CREATE FALLING FLOWER
-    function createFlower() {
-        if (!running) return;
+    window.clearTimeout(toastTimeoutId);
+    flowers.forEach(flower => flower.element.remove());
+    flowers = [];
+    catchLayer.replaceChildren();
+    levelToast.classList.add("is-hidden");
 
-        const element = document.createElement("div");
-        element.className = "falling-flower";
-        element.textContent =
-            flowerTypes[Math.floor(Math.random() * flowerTypes.length)];
+    const reward = getCurrentLevel();
+    resultBouquet.src = reward.bouquet;
+    resultBouquet.alt = `${reward.bouquetName} flower bouquet`;
+    resultBouquetName.textContent = reward.bouquetName;
+    resultScore.textContent = `You collected ${score} points and reached Level ${currentLevelIndex + 1}: ${reward.name}.`;
+    resultMessage.textContent = score === 0
+      ? "A little garden still has a bouquet for you. You always win here. 💗"
+      : `You made it to ${reward.name}. This bouquet is your reward. You always win here. 💗`;
 
-        const x = Math.random() * (gameArea.clientWidth - 35);
+    resultOverlay.classList.remove("is-hidden");
+    playAgainButton.focus({ preventScroll: true });
+  }
 
-        element.style.transform = `translate(${x}px, -40px)`;
-        gameArea.appendChild(element);
+  function gameLoop(now) {
+    if (!running) return;
+    const deltaSeconds = Math.min((now - lastFrameTime) / 1000, 0.05);
+    lastFrameTime = now;
+    elapsed += deltaSeconds;
 
-        flowers.push({
-            element,
-            x,
-            y: -40,
-            speed: 110 + Math.random() * 100
-        });
+    if (keyboardDirection !== 0) {
+      basketCenter += keyboardDirection * 390 * deltaSeconds;
+      basketCenter = clamp(basketCenter, BASKET_WIDTH / 2, areaWidth - BASKET_WIDTH / 2);
+      positionBasket();
     }
 
-    // MOVE FLOWERS AND CHECK CATCHES
-    function updateFlowers() {
-        if (!running) return;
-
-        const basketRect = basket.getBoundingClientRect();
-
-        flowers.forEach((flower, index) => {
-            flower.y += flower.speed / 60;
-
-            flower.element.style.transform =
-                `translate(${flower.x}px, ${flower.y}px)`;
-
-            const rect = flower.element.getBoundingClientRect();
-
-            const caught =
-                rect.right > basketRect.left &&
-                rect.left < basketRect.right &&
-                rect.bottom > basketRect.top + 8 &&
-                rect.top < basketRect.bottom;
-
-            if (caught) {
-                score++;
-                scoreDisplay.textContent = score;
-                flower.element.remove();
-                flower.remove = true;
-            } else if (flower.y > gameArea.clientHeight) {
-                flower.element.remove();
-                flower.remove = true;
-            }
-        });
-
-        flowers = flowers.filter(flower => !flower.remove);
-
-        animationFrame = requestAnimationFrame(updateFlowers);
+    spawnElapsed += deltaSeconds;
+    const spawnEvery = getCurrentLevel().spawnEvery;
+    while (spawnElapsed >= spawnEvery) {
+      spawnElapsed -= spawnEvery;
+      createFlower();
     }
 
-    // MOVE BASKET WITH MOUSE OR FINGER
-    function moveBasket(event) {
-        if (!running) return;
+    updateFlowers(deltaSeconds);
+    updateHud();
 
-        const rect = gameArea.getBoundingClientRect();
-        const half = basket.offsetWidth / 2;
-
-        const x = Math.max(
-            half,
-            Math.min(rect.width - half, event.clientX - rect.left)
-        );
-
-        basket.style.left = x + "px";
+    if (elapsed >= GAME_DURATION) {
+      finishGame();
+      return;
     }
 
-    gameArea.addEventListener("pointermove", moveBasket);
+    animationFrameId = requestAnimationFrame(gameLoop);
+  }
 
-    // FINISH GAME: ALWAYS WIN
-    function finishGame() {
-        if (!running) return;
+  function startGame() {
+    if (animationFrameId !== null) cancelAnimationFrame(animationFrameId);
+    window.clearTimeout(toastTimeoutId);
 
-        running = false;
+    flowers.forEach(flower => flower.element.remove());
+    flowers = [];
+    catchLayer.replaceChildren();
 
-        clearInterval(spawnInterval);
-        clearInterval(timerInterval);
-        cancelAnimationFrame(animationFrame);
+    score = 0;
+    elapsed = 0;
+    spawnElapsed = 0;
+    keyboardDirection = 0;
+    currentLevelIndex = 0;
+    running = true;
 
-        flowers.forEach(flower => flower.element.remove());
-        flowers = [];
+    scoreValue.textContent = "0";
+    timeValue.textContent = String(GAME_DURATION);
+    timerBar.style.width = "100%";
+    timerBar.classList.remove("is-low");
+    resultOverlay.classList.add("is-hidden");
+    levelToast.classList.add("is-hidden");
+    levelToast.classList.remove("show-level-toast");
+    levelValue.textContent = "1";
+    levelName.textContent = LEVELS[0].name;
+    levelFill.style.width = "0%";
 
-        resultScore.textContent =
-            `You collected ${score} ${score === 1 ? "flower" : "flowers"}! Your bouquet is ready. 💐`;
+    measureGameArea();
+    basket.classList.remove("is-catching");
+    lastFrameTime = performance.now();
+    animationFrameId = requestAnimationFrame(gameLoop);
+  }
 
-        result.classList.remove("hidden");
+  function showGame() {
+    introScreen.classList.add("is-hidden");
+    gameScreen.classList.remove("is-hidden");
+    measureGameArea();
+    startGame();
+  }
+
+  startButton.addEventListener("click", showGame);
+  playAgainButton.addEventListener("click", startGame);
+
+  // Mouse, touch and pen controls.
+  gameArea.addEventListener("pointerdown", event => {
+    if (event.target.closest(".result-overlay")) return;
+    setBasketFromPointer(event);
+  });
+
+  gameArea.addEventListener("pointermove", event => {
+    if (event.pointerType === "mouse" || event.buttons > 0 || event.pointerType === "touch") {
+      setBasketFromPointer(event);
     }
+  });
 
-    // RETRY
-    retryButton.addEventListener("click", startGame);
+  // Keyboard controls: arrows or A / D.
+  window.addEventListener("keydown", event => {
+    if (!running) return;
+    const key = event.key.toLowerCase();
+    if (["arrowleft", "arrowright", "a", "d"].includes(key)) {
+      event.preventDefault();
+      keyboardDirection = (key === "arrowleft" || key === "a") ? -1 : 1;
+    }
+  });
 
-    // NEXT SURPRISE
-   continueButton.addEventListener("click", () => {
-    gameScreen.classList.add("hidden");
+  window.addEventListener("keyup", event => {
+    const key = event.key.toLowerCase();
+    if (["arrowleft", "arrowright", "a", "d"].includes(key)) keyboardDirection = 0;
+  });
 
-    document.getElementById("letterScreen").classList.remove("hidden");
-});
+  window.addEventListener("blur", () => { keyboardDirection = 0; });
 
+  window.addEventListener("resize", () => {
+    if (!gameScreen.classList.contains("is-hidden")) measureGameArea();
+  });
 })();
-
-// INITIALIZE
-
-showBalloon();
-document.querySelector(".yes-btn").addEventListener("click", () => {
-
-    document.querySelector(".birthday-card").classList.add("hidden");
-
-    document.getElementById("balloonScreen")
-        .classList.remove("hidden");
-
-});
-document.getElementById("replayBirthdayBtn").addEventListener("click", () => {
-    window.location.reload();
-});
-// OPEN FINAL BIRTHDAY SCREEN AFTER THE LETTER
-
-const finalLetterButton = document.getElementById("letterNextBtn");
-
-if (finalLetterButton) {
-    finalLetterButton.addEventListener("click", function () {
-        document.getElementById("letterScreen").classList.add("hidden");
-        document.getElementById("finalScreen").classList.remove("hidden");
-    });
-} else {
-    console.error("letterNextBtn button not found!");
-}
-document.getElementById("letterNextBtn").addEventListener("click", () => {
-    document.getElementById("letterScreen").classList.add("hidden");
-    document.getElementById("finalScreen").classList.remove("hidden");
-});

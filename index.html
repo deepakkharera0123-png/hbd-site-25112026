@@ -1,282 +1,102 @@
+<!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>happy birthday to my sweetie</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Playfair:ital,opsz,wght@0,5..1200,300..900;1,5..1200,300..900&display=swap"
-        rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff0f6">
+  <meta name="description" content="Catch flowers, climb five levels and unlock beautiful bouquets in this little garden game.">
+  <title>Flower Catcher 🌸</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
-
 <body>
-     <div id="birthdayContent" class="hidden"></div>
-    <main>
-       
-     <div class="lock-screen" id="lockScreen">
+  <main class="game-shell">
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Flower Catcher home">
+        <span class="brand-mark">✿</span>
+        <span>little flower garden</span>
+      </a>
+      <span class="header-note">Five levels · Five bouquets</span>
+    </header>
 
-    <div class="lock-card">
-
-        <div class="lock-heart">♡</div>
-
-        <h2>A little website</h2>
-
-        
-
-        <div class="pin-dots" id="pinDots">
-            <span></span>
-            <span></span>
-            <span></span>
-            <span></span>
+    <section id="introScreen" class="screen intro-screen" aria-labelledby="introTitle">
+      <div class="intro-card">
+        <div class="intro-art" aria-hidden="true">
+          <span class="intro-flower intro-flower-one">🌷</span>
+          <span class="intro-flower intro-flower-two">🌼</span>
+          <span class="intro-flower intro-flower-three">🌸</span>
+          <span class="intro-sparkle sparkle-one">✦</span>
+          <span class="intro-sparkle sparkle-two">✧</span>
         </div>
+        <p class="eyebrow">WELCOME TO YOUR LITTLE GARDEN</p>
+        <h1 id="introTitle">A garden full<br><span>.</span></h1>
+        <p class="intro-copy">Catch  flowers. Discover five levels. Unlock your bouquet.</p>
+        <button id="startGameBtn" class="primary-button" type="button">Start playing <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
 
-        <small>ENTER YOUR SECRET CODE</small>
+    <section id="gameScreen" class="screen game-screen is-hidden" aria-labelledby="gameTitle">
+      <div class="game-heading">
+        <p class="eyebrow">YOUR FLOWER ADVENTURE</p>
+        <h1 id="gameTitle">Catch the flowers <span>✿</span></h1>
+        <p class="game-subtitle">A new bloom, a new challenge.</p>
+      </div>
 
-        <div class="keypad">
-
-            <button class="key" data-number="1">1</button>
-            <button class="key" data-number="2">2</button>
-            <button class="key" data-number="3">3</button>
-
-            <button class="key" data-number="4">4</button>
-            <button class="key" data-number="5">5</button>
-            <button class="key" data-number="6">6</button>
-
-            <button class="key" data-number="7">7</button>
-            <button class="key" data-number="8">8</button>
-            <button class="key" data-number="9">9</button>
-
-            <button class="key action" id="deletePin">⌫</button>
-            <button class="key" data-number="0">0</button>
-            <button class="key action" id="submitPin">✓</button>
-
+      <div class="game-hud" aria-live="polite">
+        <div class="hud-card score-card">
+          <span class="hud-icon" aria-hidden="true">🌸</span>
+          <span class="hud-label">Collected</span>
+          <strong id="scoreValue">0</strong>
         </div>
-
-        <p id="pinMessage">Made with love, just for you ♡</p>
-
-    </div>
-
-</div>
-        <div class="birthday-card">
-            <h1 class="mainh1">happpyyyy birthday sweetheart<span class="mainspan">💗 </span></h1>
-            <img src="WhatsApp Image 2026-11-20 at 23.31.04.jpeg" alt="gif">
-
-           <div class="button-container">
-
-    <button class="yes-btn">clickk here 😋</button>
-
-    <button class="no-btn">noo 🥺</button>
-
-</div>
-            <div class="heart-container"></div>
+        <div class="hud-card timer-card">
+          <span class="hud-icon" aria-hidden="true">⏳</span>
+          <span class="hud-label">Time left</span>
+          <strong><span id="timeValue">60</span><small> sec</small></strong>
         </div>
-        
-<section id="balloonScreen" class="balloon-screen hidden">
-
-    <div class="balloon-heading">
-        <span>✦ A LITTLE thing ✦</span>
-        <h2>Pop the balloons!</h2>
-        <p>😘 💗</p>
-    </div>
-
-    <div class="balloon-progress">
-        <span id="balloonProgress">01 / 04</span>
-    </div>
-
-    <div class="balloon-stage" id="balloonStage">
-
-        <button id="activeBalloon" class="balloon" aria-label="Pop balloon">
-            <span class="balloon-body"></span>
-        </button>
-
-    </div>
-
-    <div class="message-box" id="messageBox">
-
-        <span class="message-decoration">♡</span>
-
-        <p id="balloonMessage"></p>
-
-        <button id="nextBalloonBtn">
-            Next  →
-        </button>
-
-    </div>
-
-    <p class="balloon-footer">Made by mee, while thinking of you ♡</p>
-
-    <button id="nextScreen" class="next-btn hidden">
-        more😘💗
-    </button>
-
-</section>
-
-<!-- BALLOON SCREEN CONTINUE BUTTON -->
-<button id="nextScreen" class="hidden">
-    Continue 💗
-</button>
-
-<!-- FLOWER GAME INTRO -->
-<section id="gameIntroScreen" class="flower-screen hidden">
-    <div class="flower-intro-card">
-        <div class="flower-decor">🌷 🌸 🌼</div>
-        <p class="flower-label">A LITTLE SURPRISE</p>
-        <h1>Let's Play a Little Game!</h1>
-        <p>
-            I've got a little challenge for you.
-            Collect as many beautiful flowers as you can!
-        </p>
-        <button id="playGameBtn">Let's Play 🌸</button>
-    </div>
-</section>
-
-<!-- FLOWER GAME -->
-<section id="flowerGameScreen" class="flower-screen hidden">
-
-    <div class="flower-game-header">
-        <p class="flower-label">MADE WITH keyboards</p>
-        <h1>Collect  Flowers 💐</h1>
-
-        <div class="flower-stats">
-            <div>🌸 <span id="flowerScore">0</span></div>
-            <div>⏱️ <span id="flowerTimer">60</span>s</div>
+        <div class="hud-card level-card">
+          <span class="hud-icon" aria-hidden="true">🌱</span>
+          <span class="hud-label">Level</span>
+          <strong><span id="levelValue">1</span><small id="levelName">Seedling</small></strong>
         </div>
-    </div>
+      </div>
 
-    <div id="flowerGameArea">
+      <div class="timer-track" aria-label="Time remaining"><div id="timerBar" class="timer-fill"></div></div>
+      <div class="level-track" aria-label="Progress to next level"><div id="levelFill" class="level-fill"></div></div>
 
-        <p class="flower-instruction">
-            Move the basket to catch the falling flowers!
-        </p>
+      <div id="gameArea" class="game-area" aria-label="Flower-catching play area. Move your pointer or use the left and right arrow keys to move the basket.">
+        <div class="garden-sun"></div>
+        <div class="garden-cloud cloud-one"></div>
+        <div class="garden-cloud cloud-two"></div>
+        <div class="garden-hill hill-back"></div>
+        <div class="garden-hill hill-front"></div>
+        <div class="garden-ground"></div>
+        <div class="game-hint" id="gameHint">✿</div>
+        <div id="basket" class="basket" aria-label="Flower basket">🧺</div>
+        <div id="catchLayer" class="catch-layer" aria-hidden="true"></div>
+        <div id="levelToast" class="level-toast is-hidden" aria-live="assertive"></div>
 
-        <div id="flowerBasket">🧺</div>
-
-        <!-- RESULT -->
-        <div id="bouquetResult" class="hidden">
-           <div class="bouquet-image">
-    <img src="pngtree-a-beautiful-bouquet-of-mixed-flowers-including-roses-peonies-hydrangeas-and-png-image_19526572.webp" alt="A beautiful bouquet of flowers">
-</div>
-            <h2>Your Bouquet!</h2>
-            <p id="bouquetScore"></p>
-            <p class="bouquet-message">
-                A  bouquet for my  beautiful cutie. ❤️
-            </p>
-
-            <div class="bouquet-buttons">
-                <button id="retryFlowerGame">↻ Retry</button>
-                <button id="continueFlowerGame">Next </button>
+        <div id="resultOverlay" class="result-overlay is-hidden" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+          <div class="result-card">
+            <p class="result-kicker">YOU UNLOCKED A BOUQUET</p>
+            <div class="result-bouquet-wrap">
+              <img id="resultBouquet" class="result-bouquet" src="assets/bouquet-blush.svg" alt="A beautiful flower bouquet">
             </div>
+            <p id="resultBouquetName" class="result-bouquet-name">Gentle Blush</p>
+            <h2 id="resultTitle">Your bouquet is ready!</h2>
+            <p id="resultScore" class="result-score">You collected 0 flowers.</p>
+            <p id="resultMessage" class="result-message">No matter your score, your flowers are waiting. 💗</p>
+            <button id="playAgainBtn" class="primary-button result-button" type="button">Play again <span aria-hidden="true">↻</span></button>
+          </div>
         </div>
+      </div>
 
-    </div>
-</section>
+      <div class="game-footer">
+        <span><kbd>←</kbd> <kbd>→</kbd> or <kbd>A</kbd> <kbd>D</kbd> to move</span>
+        <span>Five levels to bloom <b>♡</b></span>
+      </div>
+    </section>
 
-<!-- LOVE LETTER SCREEN -->
-<section id="letterScreen" class="letter-screen hidden">
-
-    <div class="letter-container">
-
-        <div class="letter-top-decoration">♡ ✿ ♡</div>
-
-        <p class="letter-subtitle">happy birthday darling</p>
-
-        <h1>nothing new, you know everyting already</h1>
-
-        <div class="letter-paper">
-
-            <div class="letter-date">muaah</div>
-
-            <textarea
-                id="loveLetterText"
-                placeholder="My beautiful baby
-
-i love you sooo muchh . you makes my everyday feel special n good , i hope im making you feel same you. happy birthday darlinggg , i wish you stay happy all your lifeee . you are best human i met 
-take care darlingg , i will take when we together.  
-
-With all my heart and mind, ❤️"
-                spellcheck="false"
-            ></textarea>
-
-            <div class="letter-signature">
-                With love, forever💗
-            </div>
-
-        </div>
-
-        <p class="letter-footer">
-            you aree soooo cute n sweetest , i cant explain how muchh you are.
-        </p>
-
-        <button id="letterNextBtn">nextt</button>
-
-    </div>
-<button id="letterNextBtn">
-    One More Surprise ✨
-</button>
-</section>
-
-<!-- THE FINAL BIRTHDAY CELEBRATION -->
-<section id="finalScreen" class="final-screen hidden">
-
-    <div class="birthday-confetti" aria-hidden="true">
-        <span>✦</span><span>♡</span><span>✧</span>
-        <span>✦</span><span>♡</span><span>✧</span>
-        <span>✦</span><span>♡</span><span>✧</span>
-        <span>✦</span><span>♡</span><span>✧</span>
-        <span>✦</span><span>♡</span><span>✧</span>
-    </div>
-
-    <div class="birthday-finale-card">
-
-        
-
-        <div class="birthday-crown">🥰💗</div>
-
-        <p class="birthday-small-heading">
-        happiest birthday darlingg
-        </p>
-
-        <h1 class="birthday-main-title">
-            HAPPY<br>
-            <span>BIRTHDAY!</span>
-        </h1>
-
-        <div class="birthday-cake">🎂</div>
-
-        <div class="birthday-separator">
-            <span></span> ♡ <span></span>
-        </div>
-
-        <h2 class="birthday-wish-title">
-        i love you soooo muchhh
-        </h2>
-
-      
-
-       
-
-        <div class="birthday-bottom-hearts">
-            ♡ &nbsp; ♥ &nbsp; ♡
-        </div>
-
-        <p class="birthday-signature">
-            Made by your love
-        </p>
-
-        <button id="replayBirthdayBtn" class="birthday-replay">
-            ↺
-        </button>
-
-    </div>
-
-</section>
-
-    </main>
-    </div>
-    <script src="script.js"></script>
+    <footer class="site-footer" id="top">take a breath, enjoy the flowers <span>✿</span></footer>
+  </main>
 </body>
-
 </html>
